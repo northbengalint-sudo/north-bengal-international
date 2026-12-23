@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>North Bengal International (RL-1003) — Complete Travel Agency & Manpower Management System</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --navy-3: #334155;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-glow: rgba(16, 185, 129, 0.25);
+      --blue: #2563eb;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --ok: #059669;
+      --warn: #d97706;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* MOTION GRAPHICS KEYFRAMES */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bgGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .anim-in { animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* LOGO CONTAINER (Uploaded Image or Fallback) */
+    .brand-logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px solid var(--green);
+      background: var(--navy-2);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .side-logo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--green);
+      background: var(--navy-2);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .side-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ================= AUTH SPLIT SCREEN ================= */
+    .auth-shell {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.08fr) minmax(360px, 0.92fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+    .brand-panel {
+      background: linear-gradient(135deg, #090e1a 0%, #0f172a 45%, #064e3b 100%);
+      background-size: 200% 200%;
+      animation: bgGradientShift 12s ease infinite;
+      color: #f8fafc;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand-top { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .company-line { font-size: 21px; font-weight: 800; letter-spacing: 0.2px; }
+    .company-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .brand-panel h1 { font-size: 25px; line-height: 1.3; margin-bottom: 12px; }
+    .brand-panel p { font-size: 13px; line-height: 1.65; color: #cbd5e1; margin-bottom: 18px; }
+    .feature-list { list-style: none; display: grid; gap: 9px; font-size: 12.5px; }
+    .feature-list li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.22);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-list li:hover { transform: translateX(4px); border-color: var(--green); }
+    .brand-foot { border-top: 1px solid rgba(148,163,184,0.2); padding-top: 14px; font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+
+    .form-panel {
+      background: var(--white);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      animation: fadeSlideUp 0.4s ease;
+    }
+    .auth-box h2 { font-size: 23px; margin-bottom: 4px; color: var(--navy); }
+    .auth-note { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+
+    /* FORMS & BUTTONS */
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--navy-2); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--white);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px var(--green-glow);
+    }
+    .field input, .field select { height: 39px; }
+    .field textarea { min-height: 66px; resize: vertical; }
+
+    .btn {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--navy);
+      border-radius: 7px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22); }
+    .btn:active { transform: translateY(0); }
+    .btn-green { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+    .btn-green:hover { background: #047857; }
+    .btn-outline { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f1f5f9; border-color: var(--navy); color: var(--navy); box-shadow: none; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; border-color: #b91c1c; box-shadow: 0 4px 12px rgba(220,38,38,0.22); }
+    .btn-sm { width: auto; height: 30px; padding: 0 10px; font-size: 11.5px; }
+    .btn-auto { width: auto; height: 36px; padding: 0 15px; font-size: 12.5px; }
+
+    .msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; min-height: 18px; }
+    .msg.err { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+    .msg.warn { color: var(--warn); }
+    .switch-row {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .link-btn { background: none; border: none; color: var(--green-dark); font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 12.5px; }
+    .hidden { display: none !important; }
+
+    /* ================= MAIN APP SHELL (DESKTOP + MOBILE DRAWER) ================= */
+    .app-shell { display: none; min-height: 100vh; grid-template-columns: 270px 1fr; position: relative; }
+    .app-shell.active { display: grid; }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    .sidebar {
+      background: linear-gradient(180deg, #090e1a 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-right: 1px solid var(--navy-2);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .side-brand {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .side-brand .t1 { font-weight: 800; font-size: 13.5px; color: var(--green); line-height: 1.2; }
+    .side-brand .t2 { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .side-close-btn {
+      display: none;
+      margin-left: auto;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .side-search { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+    .side-search input {
+      width: 100%;
+      height: 32px;
+      padding: 5px 10px;
+      background: var(--navy-2);
+      border: 1px solid var(--navy-3);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+    }
+    .nav { padding: 8px 6px; display: grid; gap: 2px; overflow-y: auto; flex: 1; }
+    .nav button {
+      text-align: left;
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12.2px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 6px;
+      transition: all 0.18s ease;
+    }
+    .nav button:hover, .nav button.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--green);
+      color: #fff;
+      transform: translateX(3px);
+    }
+    .notif-dot {
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+      animation: pulseGlow 2s infinite;
+    }
+
+    .main { display: flex; flex-direction: column; min-width: 0; width: 100%; }
+    .topbar {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-toggle-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 18px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+    .badge { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--green-dark); color: var(--green-dark); font-size: 11px; font-weight: 700; background: #ecfdf5; }
+    .badge-warn { border-color: var(--warn); color: var(--warn); background: #fffbeb; }
+    .badge-danger { border-color: var(--danger); color: var(--danger); background: #fef2f2; }
+
+    .content { padding: 16px 18px 28px; display: grid; gap: 14px; width: 100%; max-width: 100%; }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.3s ease;
+      overflow: hidden;
+    }
+    .panel h3 {
+      font-size: 14.5px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--navy);
+    }
+
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 11px; }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat-card.accent { border-left-color: var(--green); }
+    .stat-card.warn { border-left-color: var(--warn); }
+    .stat-card.danger { border-left-color: var(--danger); }
+    .stat-card .k { font-size: 11.5px; color: var(--muted); }
+    .stat-card .v { font-size: 18px; font-weight: 800; margin-top: 3px; color: var(--navy); }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    canvas { width: 100%; height: 220px; border: 1px solid var(--border-light); border-radius: 6px; background: #fff; display: block; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 11px; }
+    .form-grid .field { margin-bottom: 0; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-full { grid-column: 1 / -1; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .toolbar input, .toolbar select { height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 12.5px; background: #fff; max-width: 100%; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--navy);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--border); font-size: 12px; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+
+    /* LOGO UPLOAD PREVIEW CARD */
+    .logo-uploader-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border: 1px dashed var(--green-dark);
+      border-radius: 10px;
+      background: #ecfdf5;
+      margin-bottom: 14px;
+    }
+    .logo-preview-big {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-preview-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .profile-box { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: #fff; }
+    .profile-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--navy); padding-bottom: 10px; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .qr-placeholder { width: 64px; height: 64px; border: 1px solid var(--navy); display: grid; place-items: center; font-size: 10px; font-weight: 700; background: #f8fafc; text-align: center; }
+
+    /* ================= FULL RESPONSIVE BREAKPOINTS ================= */
+    /* Tablet & Mobile App Layout */
+    @media (max-width: 960px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .brand-panel { border-right: none; border-bottom: 1px solid var(--navy-2); padding: 26px 20px; }
+      .form-panel { padding: 24px 18px; }
+
+      .app-shell { grid-template-columns: 1fr; }
+      .menu-toggle-btn { display: inline-flex; }
+      .side-close-btn { display: inline-flex; align-items: center; justify-content: center; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        max-width: 85vw;
+        height: 100vh;
+        transform: translateX(-105%);
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .col-span-2 { grid-column: span 1; }
+    }
+
+    @media (max-width: 600px) {
+      .brand-panel h1 { font-size: 20px; }
+      .company-line { font-size: 17px; }
+      .topbar { padding: 10px 12px; }
+      .topbar-right { width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border-light); }
+      .content { padding: 12px 10px 24px; gap: 11px; }
+      .panel { padding: 12px; }
+      .grid-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .stat-card { padding: 10px; }
+      .stat-card .v { font-size: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .btn-auto { width: 100%; }
+      .logo-uploader-box { flex-direction: column; text-align: center; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 16px; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= AUTH SHELL ================= -->
+  <div id="authShell" class="auth-shell">
+    <aside class="brand-panel">
+      <div>
+        <div class="brand-top">
+          <div class="brand-logo-wrap" data-logo-slot>NBI</div>
+          <div>
+            <div class="company-line" data-company-name>North Bengal International (RL-1003)</div>
+            <div class="company-sub">Complete Travel Agency &amp; Manpower Recruitment Management System</div>
+          </div>
+        </div>
+        <h1>A–Z অফিস, HR, রিক্রুটমেন্ট ও অ্যাকাউন্টিং পোর্টাল</h1>
+        <p>৪০টি সম্পূর্ণ মডিউল, রোল-ভিত্তিক অনুমোদন (HR Admin Accept না করা পর্যন্ত লগইন ব্লক), আপলোডযোগ্য লোগো, ৭৮টি ফিল্ডের Employee Registration A–Z, Attendance-লিঙ্কড Salary Sheet, Ogive/Pie/Histogram/Growth চার্ট ও সম্পূর্ণ মোবাইল-রেসপন্সিভ মোশন ডিজাইন।</p>
+        <ul class="feature-list">
+          <li><strong>Fixed Admin Login:</strong> admin@northbengal.com / Admin@2026</li>
+          <li><strong>Custom Logo Upload:</strong> লগইন করে Settings পেজ থেকে নিজের লোগো আপলোড করুন</li>
+          <li><strong>40 Modules:</strong> HR, Employer, Job Order, Client, Candidate, Passport, Visa, Ticket, Medical, Training, Accounts</li>
+          <li><strong>All-Device Responsive:</strong> মোবাইল, ট্যাবলেট ও ডেস্কটপে নিখুঁত স্লাইড-ড্রয়ার লেআউট</li>
+        </ul>
+      </div>
+      <div class="brand-foot" id="authFooterInfo">
+        24/KA (Level-4), Shohid Minar Road, Kallyanpur, Dhaka-1207<br />
+        Hotline: 01733-768865, 01805-847993 | License: RL-1003
+      </div>
+    </aside>
+
+    <main class="form-panel">
+      <div class="auth-box">
+        <section id="loginSection">
+          <h2>Login</h2>
+          <p class="auth-note">আপনার অনুমোদিত Email ID এবং Password দিয়ে প্রবেশ করুন।</p>
+          <form id="loginForm" autocomplete="off">
+            <div class="field"><label for="loginEmail">Email ID</label><input id="loginEmail" type="email" placeholder="admin@northbengal.com" required /></div>
+            <div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="••••••••" required /></div>
+            <button class="btn" type="submit">Login to Dashboard</button>
+            <div id="loginMsg" class="msg"></div>
+          </form>
+          <div class="switch-row">
+            <span>নতুন Accounts / Employee / Staff অ্যাকাউন্ট?</span>
+            <button type="button" class="link-btn" id="toCreateBtn">Create Account</button>
+          </div>
+          <div style="margin-top:8px;text-align:right;">
+            <button type="button" class="link-btn" id="toForgotBtn">Forgot Password?</button>
+          </div>
+        </section>
+
+        <section id="createSection" class="hidden">
+          <h2>User Registration</h2>
+          <p class="auth-note">HR Admin অনুমোদন (Accept) না করা পর্যন্ত লগইন করতে পারবেন না।</p>
+          <form id="createForm" autocomplete="off">
+            <div class="field"><label>Full Name</label><input id="newName" type="text" required /></div>
+            <div class="field">
+              <label>User Role / Category</label>
+              <select id="newRole" required>
+                <option value="Accounts">Accounts</option>
+                <option value="Employee">Employee</option>
+                <option value="Staff">Staff</option>
+                <option value="HR Manager">HR Manager</option>
+                <option value="Recruitment Officer">Recruitment Officer</option>
+                <option value="Visa Officer">Visa Officer</option>
+                <option value="Marketing Officer">Marketing Officer</option>
+                <option value="Branch Manager">Branch Manager</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+            </div>
+            <div class="field"><label>Email ID</label><input id="newEmail" type="email" required /></div>
+            <div class="field"><label>Password (Capital, Small, Number, Symbol, 8+)</label><input id="newPass" type="password" required /></div>
+            <button class="btn btn-green" type="submit">Send Registration Request</button>
+            <div id="createMsg" class="msg"></div>
+          </form>
+          <div class="switch-row">
+            <span>আগে থেকেই অ্যাকাউন্ট আছে?</span>
+            <button type="button" class="link-btn" id="toLoginBtn">Back to Login</button>
+          </div>
+        </section>
+
+        <section id="forgotSection" class="hidden">
+          <h2>Forgot Password</h2>
+          <p class="auth-note">HR Admin এর কাছে পাসওয়ার্ড রিসেট রিকোয়েস্ট পাঠাতে ইমেইল দিন।</p>
+          <form id="forgotForm" autocomplete="off">
+            <div class="field"><label>Registered Email</label><input id="forgotEmail" type="email" required /></div>
+            <button class="btn" type="submit">Request Password Reset</button>
+            <div id="forgotMsg" class="msg"></div>
+          </form>
+          <div class="switch-row">
+            <span>লগইনে ফিরে যান</span>
+            <button type="button" class="link-btn" id="toLoginFromForgotBtn">Back to Login</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MAIN APP SHELL ================= -->
+  <div id="appShell" class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+    <aside id="appSidebar" class="sidebar">
+      <div class="side-brand">
+        <div class="side-logo-wrap" data-logo-slot>NBI</div>
+        <div style="min-width:0;">
+          <div class="t1" id="sideCompanyName">NORTH BENGAL INT.</div>
+          <div class="t2" id="sideLicenseLine">RL-1003 • Travel &amp; Manpower</div>
+        </div>
+        <button class="side-close-btn" type="button" onclick="closeSidebar()" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="side-search">
+        <input id="menuSearch" type="text" placeholder="মেনু খুঁজুন..." oninput="filterMenu()" />
+      </div>
+      <nav id="navMenu" class="nav"></nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle-btn" type="button" onclick="toggleSidebar()" aria-label="Open Menu">&#9776;</button>
+          <strong id="pageTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">1. Dashboard</strong>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" type="button" onclick="renderPage('global_search')">Search</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="renderPage('settings')">Logo/Settings</button>
+          <span id="sessionUser"></span>
+          <span id="sessionRole" class="badge"></span>
+          <button id="logoutBtn" class="btn btn-danger btn-sm" type="button">Logout</button>
+        </div>
+      </header>
+      <main id="pageContent" class="content"></main>
+    </div>
+  </div>
+  <div id="printArea"></div>
+
+  <script>
+    // ================================================================
+    // FIXED ADMIN CONFIG & SYSTEM CONSTANTS
+    // ================================================================
+    const FIXED_ADMIN = {
+      name: "Super Admin / HR Admin",
+      role: "Admin",
+      email: "admin@northbengal.com",
+      password: "Admin@2026"
+    };
+
+    const DB_KEY = "nbi_enterprise_db_v2";
+    const USERS_KEY = "nbi_enterprise_users_v2";
+    const PASS_POLICY = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+    const MENU_ITEMS = [
+      { id: "dashboard", label: "1. Dashboard" },
+      { id: "users", label: "2. User & Login Mgmt" },
+      { id: "hr_mgmt", label: "3. HR Management" },
+      { id: "emp_reg", label: "4. Employee Registration" },
+      { id: "emp_info", label: "5. Employee Information" },
+      { id: "attendance", label: "6. Attendance Mgmt" },
+      { id: "leave", label: "7. Leave Management" },
+      { id: "salary", label: "8. Salary & Payroll" },
+      { id: "advance", label: "9. Advance & Loan" },
+      { id: "performance", label: "10. Performance & Discipline" },
+      { id: "employers", label: "11. Employer Management" },
+      { id: "job_orders", label: "12. Job Order & Demand" },
+      { id: "clients", label: "13. Client Management" },
+      { id: "candidates", label: "14. Candidate & CV Mgmt" },
+      { id: "passports", label: "15. Passport Management" },
+      { id: "visas", label: "16. Visa Management" },
+      { id: "recruitment", label: "17. Recruitment Mgmt" },
+      { id: "tickets", label: "18. Travel & Ticket Mgmt" },
+      { id: "medical", label: "19. Medical Management" },
+      { id: "training", label: "20. Training Management" },
+      { id: "payments", label: "21. Payment Management" },
+      { id: "deposits", label: "22. Deposit Management" },
+      { id: "incomes", label: "23. Income Management" },
+      { id: "expenses", label: "24. Expense Management" },
+      { id: "accounts", label: "25. Accounts & Finance" },
+      { id: "suppliers", label: "26. Supplier & Vendor" },
+      { id: "assets", label: "27. Asset & Inventory" },
+      { id: "departments", label: "28. Department Mgmt" },
+      { id: "branches", label: "29. Branch Management" },
+      { id: "crm", label: "30. Marketing & CRM" },
+      { id: "documents", label: "31. Document Mgmt" },
+      { id: "notices", label: "32. Notice & Task Mgmt" },
+      { id: "reports", label: "33. Reports & Analytics" },
+      { id: "global_search", label: "34. Global Smart Search" },
+      { id: "print_center", label: "35. Print & PDF Center" },
+      { id: "settings", label: "36. Logo & Settings" },
+      { id: "roles", label: "37. Role & Permission" },
+      { id: "backup", label: "38. Database & Backup" },
+      { id: "audit", label: "39. Activity & Audit Log" }
+    ];
+
+    const ROLE_ALLOWED = {
+      Admin: MENU_ITEMS.map(m => m.id),
+      "HR Manager": ["dashboard","users","hr_mgmt","emp_reg","emp_info","attendance","leave","salary","advance","performance","documents","notices","reports","global_search","print_center","settings"],
+      Accounts: ["dashboard","salary","advance","payments","deposits","incomes","expenses","accounts","suppliers","reports","global_search","print_center"],
+      "Recruitment Officer": ["dashboard","employers","job_orders","clients","candidates","passports","visas","recruitment","tickets","medical","training","documents","reports","global_search","print_center"],
+      "Visa Officer": ["dashboard","clients","passports","visas","documents","reports","global_search","print_center"],
+      "Marketing Officer": ["dashboard","clients","crm","notices","reports","global_search"],
+      "Branch Manager": ["dashboard","emp_info","attendance","leave","clients","payments","incomes","expenses","branches","reports","global_search"],
+      Employee: ["dashboard","emp_info","attendance","leave","notices","global_search"],
+      Staff: ["dashboard","attendance","leave","notices"],
+      Viewer: ["dashboard","reports","global_search"]
+    };
+
+    const DEPARTMENTS = ["Administration","Human Resources","Accounts & Finance","Recruitment","Marketing","Sales","Client Service","Passport & Visa","Documentation","Ticketing","Operations","IT & Technical","Compliance","Customer Support"];
+    const INCOME_CATS = ["Service Charge","Visa Processing Fee","Passport Service Fee","Recruitment Service Fee","Air Ticket Commission","Consultancy Fee","Documentation Fee","Training Fee","Medical Service Fee","Other Income"];
+    const EXPENSE_CATS = ["Office Rent","Employee Salary","Electricity Bill","Internet Bill","Telephone Bill","Office Supplies","Stationery","Transportation","Food Expenses","Marketing Expenses","Facebook Ads","Travel Expenses","Visa Expenses","Passport Expenses","Medical Expenses","Training Expenses","Government Fees","Bank Charges","Maintenance","Other Expenses"];
+    const PAY_METHODS = ["Cash","Bank Transfer","bKash","Nagad","Rocket","Cheque","Debit Card","Credit Card","Online Payment","Other"];
+    const LEAVE_TYPES = ["Casual Leave","Sick Leave","Annual Leave","Earned Leave","Unpaid Leave","Maternity Leave","Paternity Leave","Emergency Leave","Special Leave","Compensatory Leave"];
+    const ATT_STATUSES = ["Present","Absent","Late","Half Day","Full Day","Weekly Holiday","Government Holiday","Paid Leave","Unpaid Leave","Sick Leave","Casual Leave","Official Duty","Work From Home","Short Leave"];
+
+    // ================================================================
+    // STATE, BRANDING & STORAGE HELPERS
+    // ================================================================
+    let currentUser = null;
+    let activePage = "dashboard";
+    let dashTab = "Admin Dashboard";
+    let empRegTab = 0;
+    let editCtx = { col: null, idx: -1 };
+
+    function defaultDB() {
+      return {
+        settings: {
+          companyName: "North Bengal International",
+          license: "RL-1003",
+          address: "24/KA (Level-4), Shohid Minar Road, Kallyanpur, Dhaka-1207",
+          phone: "01733-768865, 01805-847993",
+          currency: "BDT",
+          logoData: "" // Base64 uploaded logo image
+        },
+        employees: [], attendance: [], leaves: [], salaries: [], advances: [], performance: [],
+        employers: [], job_orders: [], clients: [], candidates: [], passports: [], visas: [],
+        recruitment: [], tickets: [], medical: [], training: [],
+        payments: [], deposits: [], incomes: [], expenses: [], accounts: [],
+        suppliers: [], assets: [], departments: DEPARTMENTS.map((d, i) => ({ id: "DEP-" + String(i+1).padStart(3,"0"), name: d, head: "", budget: 0, desc: "" })),
+        branches: [], crm: [], documents: [], notices: [],
+        audit: [], loginHistory: [], failedLogins: []
+      };
+    }
+    function getDB() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DB_KEY) || "{}");
+        const def = defaultDB();
+        return Object.assign(def, raw, { settings: Object.assign(def.settings, raw.settings || {}) });
+      } catch { return defaultDB(); }
+    }
+    function saveDB(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { return []; } }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    // Apply uploaded logo & company info across Login, Sidebar, and Print headers
+    function applyBranding() {
+      const s = getDB().settings;
+      const initials = (s.companyName || "NBI").split(/\s+/).map(w => w[0]).join("").slice(0,3).toUpperCase();
+      document.querySelectorAll("[data-logo-slot]").forEach(el => {
+        if (s.logoData) {
+          el.innerHTML = `<img src="${s.logoData}" alt="Logo" />`;
+        } else {
+          el.textContent = initials || "NBI";
+        }
+      });
+      document.querySelectorAll("[data-company-name]").forEach(el => {
+        el.textContent = `${s.companyName} (${s.license})`;
+      });
+      const sideName = document.getElementById("sideCompanyName");
+      const sideLic = document.getElementById("sideLicenseLine");
+      const authFoot = document.getElementById("authFooterInfo");
+      if (sideName) sideName.textContent = s.companyName;
+      if (sideLic) sideLic.textContent = `${s.license} • Travel & Manpower`;
+      if (authFoot) authFoot.innerHTML = `${s.address}<br />Hotline: ${s.phone} | License: ${s.license}`;
+    }
+
+    function printHeaderHTML(title) {
+      const s = getDB().settings;
+      const logoPart = s.logoData
+        ? `<img src="${s.logoData}" style="width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" />`
+        : `<div style="width:54px;height:54px;border-radius:8px;background:#0f172a;color:#10b981;display:grid;place-items:center;font-weight:800;">NBI</div>`;
+      return `<div class="profile-head">
+        <div style="display:flex;align-items:center;gap:12px;">
+          ${logoPart}
+          <div>
+            <h2>${s.companyName} (${s.license})</h2>
+            <p style="font-size:12px;color:#475569;">${title}</p>
+          </div>
+        </div>
+        <div style="font-size:12px;text-align:right;">${new Date().toLocaleDateString()}<br/>${s.phone}</div>
+      </div>`;
+    }
+
+    // Mobile Sidebar Drawer controls
+    function toggleSidebar() {
+      appSidebar.classList.toggle("open");
+      sidebarBackdrop.classList.toggle("open");
+    }
+    function closeSidebar() {
+      appSidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("open");
+    }
+
+    function logAudit(action, module, details) {
+      const db = getDB();
+      db.audit.unshift({ time: new Date().toLocaleString(), user: currentUser ? currentUser.email : "System", role: currentUser ? currentUser.role : "-", action, module, details });
+      if (db.audit.length > 500) db.audit.pop();
+      saveDB(db);
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    function autoId(prefix, arr) { return `${prefix}-${String((arr ? arr.length : 0) + 1).padStart(4, "0")}`; }
+    function sum(arr, key) { return (arr || []).reduce((s, r) => s + Number(r[key] || 0), 0); }
+
+    // ================================================================
+    // AUTH EVENTS
+    // ================================================================
+    toCreateBtn.onclick = () => { loginSection.classList.add("hidden"); forgotSection.classList.add("hidden"); createSection.classList.remove("hidden"); createMsg.textContent = ""; };
+    toLoginBtn.onclick = () => { createSection.classList.add("hidden"); forgotSection.classList.add("hidden"); loginSection.classList.remove("hidden"); loginMsg.textContent = ""; };
+    toForgotBtn.onclick = () => { loginSection.classList.add("hidden"); createSection.classList.add("hidden"); forgotSection.classList.remove("hidden"); forgotMsg.textContent = ""; };
+    toLoginFromForgotBtn.onclick = () => { forgotSection.classList.add("hidden"); createSection.classList.add("hidden"); loginSection.classList.remove("hidden"); loginMsg.textContent = ""; };
+
+    forgotForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      forgotMsg.className = "msg ok";
+      forgotMsg.textContent = "পাসওয়ার্ড রিসেট রিকোয়েস্ট HR Admin নোটিফিকেশনে পাঠানো হয়েছে।";
+      logAudit("Forgot Password", "Auth", forgotEmail.value.trim());
+      e.target.reset();
+    });
+
+    createForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = newName.value.trim(), role = newRole.value, email = newEmail.value.trim().toLowerCase(), pass = newPass.value;
+      if (!PASS_POLICY.test(pass)) { createMsg.className = "msg err"; createMsg.textContent = "Password-এ Capital, Small, Number ও Symbol (8+) থাকতে হবে।"; return; }
+      const users = getUsers();
+      if (email === FIXED_ADMIN.email.toLowerCase() || users.some(u => u.email === email)) {
+        createMsg.className = "msg err"; createMsg.textContent = "এই Email ইতিমধ্যে নিবন্ধিত বা Pending আছে।"; return;
+      }
+      users.push({ accountId: null, name, role, email, hash: await sha256(email + ":" + pass), status: "Pending", createdAt: new Date().toISOString().slice(0, 10) });
+      saveUsers(users);
+      logAudit("User Registered", "Auth", `${email} (${role}) - Pending`);
+      createMsg.className = "msg warn"; createMsg.textContent = "Pending Admin Approval — HR Admin Accept না করা পর্যন্ত লগইন করতে পারবেন না।";
+      e.target.reset();
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = loginEmail.value.trim().toLowerCase(), pass = loginPass.value;
+      const adminHash = await sha256(FIXED_ADMIN.email.toLowerCase() + ":" + FIXED_ADMIN.password);
+      const inputHash = await sha256(email + ":" + pass);
+      const db = getDB();
+
+      if (email === FIXED_ADMIN.email.toLowerCase() && inputHash === adminHash) {
+        currentUser = { name: FIXED_ADMIN.name, email: FIXED_ADMIN.email, role: "Admin" };
+        db.loginHistory.unshift({ time: new Date().toLocaleString(), email, role: "Admin", status: "Success" });
+        saveDB(db); logAudit("Login", "Auth", "Admin login success");
+        loginMsg.className = "msg ok"; loginMsg.textContent = "Successfully Dashboard login"; e.target.reset();
+        setTimeout(() => launch(currentUser), 150); return;
+      }
+
+      const u = getUsers().find(x => x.email === email && x.hash === inputHash);
+      if (!u) {
+        db.failedLogins.unshift({ time: new Date().toLocaleString(), email, reason: "Wrong ID or Password" });
+        saveDB(db);
+        loginMsg.className = "msg err"; loginMsg.textContent = "Wrong ID or Password"; return;
+      }
+      if (u.status !== "Approved") {
+        loginMsg.className = "msg warn"; loginMsg.textContent = `Account ${u.status} — HR Admin Accept না করা পর্যন্ত লগইন করতে পারবেন না।`; return;
+      }
+
+      currentUser = { name: u.name, email: u.email, role: u.role, accountId: u.accountId };
+      db.loginHistory.unshift({ time: new Date().toLocaleString(), email, role: u.role, status: "Success" });
+      saveDB(db); logAudit("Login", "Auth", `${email} (${u.role}) logged in`);
+      loginMsg.className = "msg ok"; loginMsg.textContent = "Successfully Dashboard login"; e.target.reset();
+      setTimeout(() => launch(currentUser), 150);
+    });
+
+    function launch(user) {
+      authShell.classList.add("hidden");
+      appShell.classList.add("active");
+      sessionUser.textContent = user.accountId ? `${user.accountId}` : user.email;
+      sessionRole.textContent = user.role;
+      applyBranding();
+      buildNav();
+      renderPage("dashboard");
+    }
+
+    function buildNav(filterText = "") {
+      const allowed = ROLE_ALLOWED[currentUser.role] || ROLE_ALLOWED.Viewer;
+      const pending = getUsers().filter(u => u.status === "Pending").length;
+      navMenu.innerHTML = "";
+      MENU_ITEMS.filter(m => allowed.includes(m.id) && m.label.toLowerCase().includes(filterText.toLowerCase())).forEach(m => {
+        const b = document.createElement("button");
+        const dot = (currentUser.role === "Admin" && m.id === "users" && pending > 0) ? `<span class="notif-dot">${pending}</span>` : "";
+        b.innerHTML = `<span>${m.label}</span>${dot}`;
+        b.dataset.page = m.id;
+        if (m.id === activePage) b.classList.add("active");
+        b.onclick = () => { closeSidebar(); renderPage(m.id); };
+        navMenu.appendChild(b);
+      });
+    }
+    function filterMenu() { buildNav(menuSearch.value); }
+    logoutBtn.onclick = () => {
+      closeSidebar();
+      logAudit("Logout", "Auth", currentUser.email);
+      currentUser = null;
+      appShell.classList.remove("active");
+      authShell.classList.remove("hidden");
+      loginMsg.textContent = "";
+      applyBranding();
+    };
+
+    // ================================================================
+    // CHARTS (Pure Canvas - Crisp on all devices)
+    // ================================================================
+    function drawPie(id, items) {
+      const c = document.getElementById(id); if (!c) return;
+      const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+      const total = items.reduce((s, x) => s + Math.max(0, x.value), 0) || 1;
+      let a0 = 0; const cx = 100, cy = 110, r = 70;
+      items.forEach(it => {
+        const ang = (Math.max(0, it.value) / total) * Math.PI * 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a0 + ang); ctx.closePath();
+        ctx.fillStyle = it.color; ctx.fill(); a0 += ang;
+      });
+      items.forEach((it, i) => {
+        const pct = Math.round((Math.max(0, it.value) / total) * 100);
+        ctx.fillStyle = it.color; ctx.fillRect(192, 30 + i * 26, 13, 13);
+        ctx.fillStyle = "#0f172a"; ctx.font = "12px sans-serif";
+        ctx.fillText(`${it.label}: ${it.value} (${pct}%)`, 212, 41 + i * 26);
+      });
+    }
+    function drawLine(id, values, color, cumulative) {
+      const c = document.getElementById(id); if (!c) return;
+      const ctx = c.getContext("2d");
+      const pts = []; let run = 0;
+      (values.length ? values : [0,0,0,0]).forEach(v => { run = cumulative ? run + v : v; pts.push(run); });
+      const max = Math.max(1, ...pts), pad = 30, w = c.width - pad * 2, h = c.height - pad * 2;
+      ctx.strokeStyle = "#cbd5e1"; ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, c.height - pad); ctx.lineTo(c.width - pad, c.height - pad); ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      pts.forEach((v, i) => {
+        const x = pad + (pts.length === 1 ? w/2 : (i/(pts.length-1))*w);
+        const y = c.height - pad - (v/max)*h;
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+    }
+    function drawHistogram(id, values, color) {
+      const c = document.getElementById(id); if (!c) return;
+      const ctx = c.getContext("2d"); ctx.clearRect(0, 0, c.width, c.height);
+      const arr = values.length ? values : [0,0,0,0];
+      const max = Math.max(1, ...arr), pad = 30, bw = (c.width - pad*2)/arr.length;
+      ctx.fillStyle = color;
+      arr.forEach((v, i) => {
+        const bh = (v/max)*(c.height - pad*2);
+        ctx.fillRect(pad + i*bw + 3, c.height - pad - bh, Math.max(6, bw - 6), bh);
+      });
+    }
+
+    // ================================================================
+    // GENERIC CRUD MODULE BUILDER
+    // ================================================================
+    function renderCRUD(cfg) {
+      const db = getDB();
+      const rows = db[cfg.col] || [];
+      const editing = (editCtx.col === cfg.col && editCtx.idx >= 0) ? rows[editCtx.idx] : null;
+      const el = pageContent;
+      const canEdit = ["Admin","HR Manager","Accounts","Recruitment Officer","Visa Officer","Branch Manager","Marketing Officer"].includes(currentUser.role);
+
+      el.innerHTML = `
+        <div class="panel">
+          <h3>${cfg.title} <span class="badge">${rows.length} Records</span></h3>
+          ${canEdit ? `<form id="crudForm" class="form-grid">
+            ${cfg.fields.map(f => {
+              const val = editing ? (editing[f.name] ?? "") : (f.auto ? autoId(f.auto, rows) : (f.default ?? ""));
+              if (f.type === "select") {
+                return `<div class="field"><label>${f.label}</label><select name="${f.name}" ${f.req?"required":""}>
+                  ${(f.options || []).map(o => `<option value="${o}" ${String(val)===String(o)?"selected":""}>${o}</option>`).join("")}
+                </select></div>`;
+              }
+              if (f.type === "textarea") {
+                return `<div class="field col-span-2"><label>${f.label}</label><textarea name="${f.name}">${val}</textarea></div>`;
+              }
+              return `<div class="field"><label>${f.label}</label><input name="${f.name}" type="${f.type||"text"}" value="${val}" ${f.req?"required":""} ${f.ro?"readonly":""} /></div>`;
+            }).join("")}
+            <div class="field col-span-full" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green btn-auto" type="submit">${editing ? "Update Record" : "Save Record"}</button>
+              ${editing ? `<button class="btn btn-outline btn-auto" type="button" onclick="editCtx={col:null,idx:-1};renderPage('${activePage}')">Cancel</button>` : ""}
+              <button class="btn btn-outline btn-auto" type="button" onclick="exportCSV('${cfg.col}')">Export CSV</button>
+              <button class="btn btn-outline btn-auto" type="button" onclick="printTable('${cfg.title}','${cfg.col}')">Print List</button>
+            </div>
+          </form>` : `<p style="color:var(--muted);">View-only access for your role.</p>`}
+        </div>
+        <div class="panel">
+          <div class="toolbar">
+            <input id="tblSearch" placeholder="Search records..." oninput="filterTbl()" style="flex:1;min-width:180px;" />
+          </div>
+          <div class="table-wrap">
+            <table id="crudTable">
+              <thead><tr>${cfg.cols.map(c => `<th>${c.label}</th>`).join("")}<th>Action</th></tr></thead>
+              <tbody>
+                ${rows.length === 0 ? `<tr><td colspan="${cfg.cols.length+1}">কোনো রেকর্ড নেই। উপরের ফর্ম থেকে নতুন তথ্য যোগ করুন।</td></tr>` : rows.map((r, i) => `
+                  <tr>
+                    ${cfg.cols.map(c => `<td>${r[c.key] ?? ""}</td>`).join("")}
+                    <td class="actions">
+                      ${canEdit ? `<button class="btn btn-outline btn-sm" onclick="editCtx={col:'${cfg.col}',idx:${i}};renderPage('${activePage}')">Edit</button>
+                      <button class="btn btn-danger btn-sm" onclick="delItem('${cfg.col}',${i})">Delete</button>` : "—"}
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+      const form = document.getElementById("crudForm");
+      if (form) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          data._updatedBy = currentUser.email;
+          data._updatedAt = new Date().toISOString().slice(0, 10);
+          if (editing) {
+            db[cfg.col][editCtx.idx] = Object.assign({}, editing, data);
+            logAudit("Update", cfg.title, JSON.stringify(data).slice(0, 80));
+          } else {
+            data._createdBy = currentUser.email;
+            data._createdAt = new Date().toISOString().slice(0, 10);
+            db[cfg.col].push(data);
+            logAudit("Create", cfg.title, JSON.stringify(data).slice(0, 80));
+          }
+          editCtx = { col: null, idx: -1 };
+          saveDB(db);
+          renderPage(activePage);
+        };
+      }
+      window.filterTbl = () => {
+        const q = (document.getElementById("tblSearch")?.value || "").toLowerCase();
+        document.querySelectorAll("#crudTable tbody tr").forEach(tr => {
+          tr.style.display = tr.innerText.toLowerCase().includes(q) ? "" : "none";
+        });
+      };
+    }
+
+    window.delItem = (col, idx) => {
+      if (!confirm("আপনি কি নিশ্চিত এই রেকর্ডটি Delete করতে চান?")) return;
+      const db = getDB();
+      const rem = db[col].splice(idx, 1);
+      saveDB(db);
+      logAudit("Delete", col, JSON.stringify(rem[0] || {}).slice(0, 80));
+      renderPage(activePage);
+    };
+
+    window.exportCSV = (col) => {
+      const rows = getDB()[col] || [];
+      if (!rows.length) { alert("কোনো ডেটা নেই।"); return; }
+      const keys = Object.keys(rows[0]);
+      const csv = [keys.join(","), ...rows.map(r => keys.map(k => `"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `nbi_${col}.csv`; a.click();
+    };
+
+    window.printTable = (title, col) => {
+      const rows = getDB()[col] || [];
+      const keys = rows.length ? Object.keys(rows[0]).filter(k => !k.startsWith("_")) : [];
+      printArea.innerHTML = `<div class="profile-box">${printHeaderHTML(title)}
+        <table><thead><tr>${keys.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${keys.map(k=>`<td>${r[k]??""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      window.print();
+    };
+
+    // ================================================================
+    // PAGE ROUTER (All 39 Active Pages + Logout = 40)
+    // ================================================================
+    function renderPage(key) {
+      activePage = key;
+      const allowed = ROLE_ALLOWED[currentUser.role] || ROLE_ALLOWED.Viewer;
+      if (!allowed.includes(key)) { pageContent.innerHTML = `<div class="panel"><h3>Access Denied</h3><p>আপনার রোলের এই পেজে অ্যাক্সেস নেই।</p></div>`; return; }
+      const meta = MENU_ITEMS.find(m => m.id === key);
+      pageTitle.textContent = meta ? meta.label : key;
+      document.querySelectorAll("#navMenu button").forEach(b => b.classList.toggle("active", b.dataset.page === key));
+
+      const db = getDB();
+      const el = pageContent;
+
+      // 1. DASHBOARD
+      if (key === "dashboard") {
+        const dashTabs = ["Admin Dashboard","HR Dashboard","Accounts Dashboard","Employee Dashboard","Staff Dashboard","Employer Dashboard","Client Dashboard","Recruitment Dashboard","Passport & Visa Dashboard","Branch Dashboard","Department Dashboard"];
+        const inc = sum(db.incomes, "amount"), exp = sum(db.expenses, "amount"), dep = sum(db.deposits, "amount"), sal = sum(db.salaries, "net");
+        const due = db.payments.filter(p => p.status === "Due").reduce((s, r) => s + Number(r.amount || 0), 0);
+        const present = db.attendance.filter(a => a.status === "Present").length;
+        const absent = db.attendance.filter(a => a.status === "Absent").length;
+        const pendUsers = getUsers().filter(u => u.status === "Pending").length;
+        const activeEmp = db.employees.filter(e => e.status !== "Inactive").length;
+
+        el.innerHTML = `
+          <div class="tabs">${dashTabs.map(t => `<button class="tab-btn ${dashTab===t?"active":""}" onclick="dashTab='${t}';renderPage('dashboard')">${t}</button>`).join("")}</div>
+          <div class="grid-cards">
+            <div class="stat-card accent"><div class="k">Total Employees</div><div class="v">${db.employees.length}</div></div>
+            <div class="stat-card accent"><div class="k">Active / Inactive</div><div class="v">${activeEmp} / ${db.employees.length - activeEmp}</div></div>
+            <div class="stat-card"><div class="k">Total Clients</div><div class="v">${db.clients.length}</div></div>
+            <div class="stat-card"><div class="k">Total Employers</div><div class="v">${db.employers.length}</div></div>
+            <div class="stat-card"><div class="k">Total Candidates</div><div class="v">${db.candidates.length}</div></div>
+            <div class="stat-card"><div class="k">Total Passports</div><div class="v">${db.passports.length}</div></div>
+            <div class="stat-card"><div class="k">Total Visa Apps</div><div class="v">${db.visas.length}</div></div>
+            <div class="stat-card"><div class="k">Total Recruitment</div><div class="v">${db.recruitment.length}</div></div>
+            <div class="stat-card accent"><div class="k">Total Income</div><div class="v">${inc}</div></div>
+            <div class="stat-card danger"><div class="k">Total Expense</div><div class="v">${exp}</div></div>
+            <div class="stat-card accent"><div class="k">Total Deposit</div><div class="v">${dep}</div></div>
+            <div class="stat-card danger"><div class="k">Total Due</div><div class="v">${due}</div></div>
+            <div class="stat-card"><div class="k">Total Salary Paid</div><div class="v">${sal}</div></div>
+            <div class="stat-card accent"><div class="k">Present / Absent</div><div class="v">${present} / ${absent}</div></div>
+            <div class="stat-card warn"><div class="k">Pending Approvals</div><div class="v">${pendUsers}</div></div>
+          </div>
+          <div class="charts-grid">
+            <div class="panel"><h3>Pie Chart (Financial Category %)</h3><canvas id="cPie" width="420" height="220"></canvas></div>
+            <div class="panel"><h3>Attendance Growth (Line)</h3><canvas id="cGrowth" width="420" height="220"></canvas></div>
+            <div class="panel"><h3>Ogive Curve (Cumulative Financial)</h3><canvas id="cOgive" width="420" height="220"></canvas></div>
+            <div class="panel"><h3>Histogram &amp; Polygon (Income)</h3><canvas id="cHist" width="420" height="220"></canvas></div>
+          </div>
+          <div class="panel table-wrap"><h3>Recent Transactions &amp; Notifications</h3>
+            <table><thead><tr><th>Time</th><th>User</th><th>Module</th><th>Action / Details</th></tr></thead>
+            <tbody>${db.audit.slice(0,8).map(a=>`<tr><td>${a.time}</td><td>${a.user}</td><td>${a.module}</td><td>${a.action}: ${a.details}</td></tr>`).join("") || `<tr><td colspan="4">কোনো সাম্প্রতিক লেনদেন বা নোটিফিকেশন নেই।</td></tr>`}</tbody></table>
+          </div>`;
+
+        drawPie("cPie", [
+          { label: "Income", value: inc, color: "#059669" },
+          { label: "Expense", value: exp, color: "#0f172a" },
+          { label: "Deposit", value: dep, color: "#2563eb" },
+          { label: "Due", value: due, color: "#dc2626" }
+        ]);
+        drawLine("cGrowth", db.attendance.map(a => a.status === "Present" ? 1 : 0), "#059669", false);
+        drawLine("cOgive", db.incomes.map(i => Number(i.amount || 0)), "#0f172a", true);
+        drawHistogram("cHist", db.incomes.map(i => Number(i.amount || 0)), "#10b981");
+        drawLine("cHist", db.incomes.map(i => Number(i.amount || 0)), "#0f172a", false);
+        return;
+      }
+
+      // 2. USER & LOGIN MANAGEMENT
+      if (key === "users") {
+        const users = getUsers();
+        el.innerHTML = `
+          <div class="panel table-wrap">
+            <h3>User Registration Approvals &amp; Access Control</h3>
+            <table><thead><tr><th>Account ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${users.length ? users.map((u, i) => `<tr>
+              <td>${u.accountId || "—"}</td><td>${u.name}</td><td>${u.email}</td>
+              <td><select onchange="chgRole(${i},this.value)">${Object.keys(ROLE_ALLOWED).filter(r=>r!=='Admin').map(r=>`<option ${u.role===r?"selected":""}>${r}</option>`).join("")}</select></td>
+              <td><span class="badge ${u.status==="Pending"?"badge-warn":(u.status==="Rejected"?"badge-danger":"")}">${u.status}</span></td>
+              <td class="actions">
+                ${u.status!=="Approved"?`<button class="btn btn-green btn-sm" onclick="setUStatus(${i},'Approved')">Accept</button>`:""}
+                ${u.status!=="Rejected"?`<button class="btn btn-outline btn-sm" onclick="setUStatus(${i},'Rejected')">Reject</button>`:""}
+                <button class="btn btn-danger btn-sm" onclick="delU(${i})">Delete</button>
+              </td></tr>`).join("") : `<tr><td colspan="6">কোনো User Registration অনুরোধ নেই।</td></tr>`}</tbody></table>
+          </div>
+          <div class="panel table-wrap"><h3>Login History</h3>
+            <table><thead><tr><th>Time</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+            <tbody>${db.loginHistory.slice(0,20).map(l=>`<tr><td>${l.time}</td><td>${l.email}</td><td>${l.role}</td><td>${l.status}</td></tr>`).join("") || `<tr><td colspan="4">No logs</td></tr>`}</tbody></table>
+          </div>`;
+        return;
+      }
+
+      // 3. HR MANAGEMENT
+      if (key === "hr_mgmt") {
+        renderCRUD({
+          title: "HR Lifecycle (Appointment, Confirmation, Promotion, Transfer, Resignation, Termination)",
+          col: "performance",
+          fields: [
+            { name: "id", label: "Record ID", auto: "HR", ro: true },
+            { name: "empId", label: "Employee ID", type: "select", options: db.employees.map(e=>e.empId), req: true },
+            { name: "type", label: "Event Type", type: "select", options: ["Appointment","Joining","Confirmation","Promotion","Transfer","Resignation","Termination","Final Settlement"] },
+            { name: "date", label: "Effective Date", type: "date", req: true },
+            { name: "remarks", label: "Details / Remarks", type: "textarea" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"empId",label:"Emp ID"},{key:"type",label:"Event"},{key:"date",label:"Date"},{key:"remarks",label:"Details"}]
+        });
+        return;
+      }
+
+      // 4. EMPLOYEE REGISTRATION A-Z (All 78 Fields across 6 Tabs)
+      if (key === "emp_reg") {
+        const tabs = ["A. Personal (1-16)", "B. Contact (17-27)", "C. Professional (28-45)", "D. Salary Info (46-60)", "E. Docs & ID (61-71)", "F. Additional (72-78)"];
+        const nextId = autoId("NBI-EMP", db.employees);
+        const inp = (name, label, type="text", req=false, val="") => `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${val}" ${req?"required":""} /></div>`;
+        const sel = (name, label, opts) => `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option value="${o}">${o}</option>`).join("")}</select></div>`;
+        el.innerHTML = `
+          <div class="panel">
+            <h3>Employee Registration A–Z (All 78 Fields) <span class="badge">${nextId}</span></h3>
+            <div class="tabs">${tabs.map((t, i) => `<button type="button" class="tab-btn ${i===empRegTab?"active":""}" onclick="empRegTab=${i};renderPage('emp_reg')">${t}</button>`).join("")}</div>
+            <form id="empRegForm" class="form-grid">
+              <div class="${empRegTab===0?'form-grid col-span-full':'hidden'}">
+                ${inp("empId","1. Employee ID","text",true,nextId)}${inp("refId","2. Reference ID")}${inp("photo","3. Employee Photo URL / Note")}${inp("nameEn","4. Full Name (English)","text",true)}
+                ${inp("nameBn","5. Full Name (Bangla)")}${inp("father","6. Father's Name")}${inp("mother","7. Mother's Name")}${inp("dob","8. Date of Birth","date")}
+                ${inp("age","9. Age","number")}${sel("gender","10. Gender",["Male","Female","Other"])}${sel("marital","11. Marital Status",["Single","Married","Divorced","Widowed"])}${sel("blood","12. Blood Group",["A+","A-","B+","B-","O+","O-","AB+","AB-"])}
+                ${inp("nationality","13. Nationality","text",false,"Bangladeshi")}${inp("religion","14. Religion")}${inp("nid","15. NID Number")}${inp("birthReg","16. Birth Registration No")}
+              </div>
+              <div class="${empRegTab===1?'form-grid col-span-full':'hidden'}">
+                ${inp("mobile","17. Mobile Number","text",true)}${inp("altMobile","18. Alternative Mobile")}${inp("whatsapp","19. WhatsApp Number")}${inp("email","20. Email Address","email")}
+                ${inp("presentAddr","21. Present Address")}${inp("permanentAddr","22. Permanent Address")}${inp("district","23. District")}${inp("upazila","24. Upazila")}
+                ${inp("emgName","25. Emergency Contact Name")}${inp("emgRel","26. Emergency Relation")}${inp("emgPhone","27. Emergency Contact Number")}
+              </div>
+              <div class="${empRegTab===2?'form-grid col-span-full':'hidden'}">
+                ${inp("designation","28. Designation","text",true)}${sel("department","29. Department",DEPARTMENTS)}${inp("branch","30. Branch","text",false,"Head Office")}${inp("workLoc","31. Work Location")}
+                ${inp("manager","32. Reporting Manager")}${inp("joinDate","33. Joining Date","date")}${sel("empType","34. Employment Type",["Full-time","Part-time","Contract","Intern"])}${sel("status","35. Employment Status",["Active","Inactive","Probation","Resigned","Terminated"])}
+                ${inp("probation","36. Probation Period")}${inp("confirmDate","37. Confirmation Date","date")}${inp("shift","38. Work Shift")}${inp("dutyStart","39. Duty Start Time","time")}
+                ${inp("dutyEnd","40. Duty End Time","time")}${inp("weeklyHol","41. Weekly Holiday","text",false,"Friday")}${inp("jobDesc","42. Job Description")}${inp("prevExp","43. Previous Experience")}
+                ${inp("education","44. Educational Qualification")}${inp("skills","45. Professional Skills")}
+              </div>
+              <div class="${empRegTab===3?'form-grid col-span-full':'hidden'}">
+                ${inp("basic","46. Basic Salary","number",false,"0")}${inp("houseRent","47. House Rent","number",false,"0")}${inp("medical","48. Medical Allowance","number",false,"0")}${inp("transport","49. Transport Allowance","number",false,"0")}
+                ${inp("food","50. Food Allowance","number",false,"0")}${inp("mobileAllow","51. Mobile Allowance","number",false,"0")}${inp("otherAllow","52. Other Allowance","number",false,"0")}${inp("gross","53. Gross Salary (Auto)","number",false,"0")}
+                ${inp("otRate","54. Overtime Rate","number",false,"0")}${sel("payMethod","55. Salary Payment Method",PAY_METHODS)}${inp("bankName","56. Bank Name")}${inp("bankAcc","57. Bank Account Number")}
+                ${inp("accHolder","58. Account Holder Name")}${inp("mfsNo","59. Mobile Banking Number")}${inp("salEffDate","60. Salary Effective Date","date")}
+              </div>
+              <div class="${empRegTab===4?'form-grid col-span-full':'hidden'}">
+                ${inp("nidFront","61. NID Front Copy")}${inp("nidBack","62. NID Back Copy")}${inp("passportNo","63. Passport Number")}${inp("passportCopy","64. Passport Copy")}
+                ${inp("eduCert","65. Educational Certificate")}${inp("expCert","66. Experience Certificate")}${inp("apptLetter","67. Appointment Letter")}${inp("joinLetter","68. Joining Letter")}
+                ${inp("agreement","69. Employee Agreement")}${inp("signature","70. Employee Signature")}${inp("otherDocs","71. Other Documents")}
+              </div>
+              <div class="${empRegTab===5?'form-grid col-span-full':'hidden'}">
+                ${inp("refPerson","72. Reference Person")}${inp("refMobile","73. Reference Mobile")}${inp("prevOrg","74. Previous Organization")}${inp("remarks","75. Remarks")}
+                ${inp("regDate","76. Registration Date","date",false,new Date().toISOString().slice(0,10))}${inp("regBy","77. Registered By","text",false,currentUser.email)}${sel("approval","78. Approval Status",["Approved","Pending","Rejected"])}
+              </div>
+              <div class="col-span-full" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-green btn-auto" type="submit">Save Complete Employee A–Z</button>
+              </div>
+            </form>
+          </div>`;
+        empRegForm.onsubmit = (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(empRegForm).entries());
+          d.gross = Number(d.basic||0)+Number(d.houseRent||0)+Number(d.medical||0)+Number(d.transport||0)+Number(d.food||0)+Number(d.mobileAllow||0)+Number(d.otherAllow||0);
+          db.employees.push(d); saveDB(db);
+          logAudit("Create", "Employee Registration", `${d.empId} - ${d.nameEn}`);
+          empRegTab = 0; alert("Employee Registered Successfully: " + d.empId); renderPage("emp_info");
+        };
+        return;
+      }
+
+      // 5. EMPLOYEE INFO & CV PROFILE
+      if (key === "emp_info") {
+        el.innerHTML = `
+          <div class="panel">
+            <h3>Employee Information, Search &amp; CV Profile</h3>
+            <div class="toolbar">
+              <input id="eQ" placeholder="ID, Name, Mobile, NID, Passport, Dept..." oninput="searchEmp()" style="flex:1;min-width:180px;" />
+            </div>
+            <div class="table-wrap"><table id="eTbl">
+              <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Department</th><th>Mobile</th><th>Gross</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>${db.employees.length ? db.employees.map((e, i) => `<tr>
+                <td>${e.empId}</td><td>${e.nameEn}</td><td>${e.designation}</td><td>${e.department}</td><td>${e.mobile}</td><td>${e.gross||0}</td><td><span class="badge">${e.status}</span></td>
+                <td class="actions"><button class="btn btn-outline btn-sm" onclick="viewEmpCV(${i})">Profile / Print</button><button class="btn btn-danger btn-sm" onclick="delItem('employees',${i})">Delete</button></td>
+              </tr>`).join("") : `<tr><td colspan="8">কোনো এমপ্লয়ি নিবন্ধিত নেই।</td></tr>`}</tbody>
+            </table></div>
+          </div>
+          <div id="empCVBox"></div>`;
+        window.searchEmp = () => {
+          const q = (eQ.value||"").toLowerCase();
+          document.querySelectorAll("#eTbl tbody tr").forEach(tr => tr.style.display = tr.innerText.toLowerCase().includes(q) ? "" : "none");
+        };
+        window.viewEmpCV = (i) => {
+          const e = getDB().employees[i];
+          document.getElementById("empCVBox").innerHTML = `<div class="profile-box">
+            ${printHeaderHTML("Employee Profile / CV: " + e.empId)}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+              <div><strong>${e.nameEn}</strong> (${e.nameBn||""}) — ${e.designation}</div>
+              <div class="qr-placeholder">QR<br/>${e.empId}</div>
+            </div>
+            <div class="table-wrap"><table>
+              <tr><th>Father</th><td>${e.father||""}</td><th>Mother</th><td>${e.mother||""}</td><th>DOB</th><td>${e.dob||""}</td></tr>
+              <tr><th>Mobile</th><td>${e.mobile}</td><th>Email</th><td>${e.email||""}</td><th>NID</th><td>${e.nid||""}</td></tr>
+              <tr><th>Passport</th><td>${e.passportNo||""}</td><th>Blood</th><td>${e.blood||""}</td><th>Education</th><td>${e.education||""}</td></tr>
+              <tr><th>Basic</th><td>${e.basic||0}</td><th>Gross</th><td>${e.gross||0}</td><th>Joining</th><td>${e.joinDate||""}</td></tr>
+              <tr><th>Address</th><td colspan="5">${e.presentAddr||""} | ${e.permanentAddr||""}</td></tr>
+            </table></div>
+            <div style="margin-top:10px;"><button class="btn btn-green btn-auto" onclick="printArea.innerHTML=this.parentElement.parentElement.outerHTML;window.print()">Print Profile / Save PDF</button></div>
+          </div>`;
+        };
+        return;
+      }
+
+      // 6. ATTENDANCE
+      if (key === "attendance") {
+        renderCRUD({
+          title: "Attendance Management (Linked to Salary Sheet)",
+          col: "attendance",
+          fields: [
+            { name: "id", label: "Attendance ID", auto: "ATT", ro: true },
+            { name: "empId", label: "Employee ID", type: "select", options: db.employees.map(e=>e.empId), req: true },
+            { name: "date", label: "Date", type: "date", req: true, default: new Date().toISOString().slice(0,10) },
+            { name: "checkIn", label: "Check-in Time", type: "time" },
+            { name: "checkOut", label: "Check-out Time", type: "time" },
+            { name: "otHours", label: "Overtime Hours", type: "number", default: 0 },
+            { name: "status", label: "Status", type: "select", options: ATT_STATUSES },
+            { name: "remarks", label: "Remarks" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"empId",label:"Emp ID"},{key:"date",label:"Date"},{key:"checkIn",label:"In"},{key:"checkOut",label:"Out"},{key:"otHours",label:"OT"},{key:"status",label:"Status"}]
+        });
+        return;
+      }
+
+      // 7. LEAVE
+      if (key === "leave") {
+        renderCRUD({
+          title: "Leave & Holiday Management",
+          col: "leaves",
+          fields: [
+            { name: "id", label: "Leave ID", auto: "LV", ro: true },
+            { name: "empId", label: "Employee ID", type: "select", options: db.employees.map(e=>e.empId), req: true },
+            { name: "type", label: "Leave Type", type: "select", options: LEAVE_TYPES },
+            { name: "start", label: "Start Date", type: "date", req: true },
+            { name: "end", label: "End Date", type: "date", req: true },
+            { name: "days", label: "Total Days", type: "number", req: true },
+            { name: "status", label: "Approval Status", type: "select", options: ["Pending","Approved","Rejected"] },
+            { name: "reason", label: "Reason", type: "textarea" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"empId",label:"Emp ID"},{key:"type",label:"Type"},{key:"start",label:"Start"},{key:"end",label:"End"},{key:"days",label:"Days"},{key:"status",label:"Status"}]
+        });
+        return;
+      }
+
+      // 8. SALARY & PAYROLL
+      if (key === "salary") {
+        el.innerHTML = `
+          <div class="panel">
+            <h3>Monthly Salary Sheet Generator (Auto Absent &amp; Advance Deduction)</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Emp ID</th><th>Name</th><th>Basic</th><th>Gross</th><th>Absent Days</th><th>Absent Cut</th><th>Advance Cut</th><th>Net Salary</th><th>Action</th></tr></thead>
+              <tbody>${db.employees.length ? db.employees.map(e => {
+                const basic = Number(e.basic || 0), gross = Number(e.gross || basic);
+                const abs = db.attendance.filter(a => a.empId === e.empId && a.status === "Absent").length;
+                const cut = Math.round((basic / 30) * abs);
+                const adv = db.advances.filter(a => a.empId === e.empId && a.status !== "Paid").reduce((s, x) => s + Number(x.monthlyDed || 0), 0);
+                const net = Math.max(0, gross - cut - adv);
+                return `<tr><td>${e.empId}</td><td>${e.nameEn}</td><td>${basic}</td><td>${gross}</td><td>${abs}</td><td>${cut}</td><td>${adv}</td><td><strong>${net}</strong></td>
+                  <td><button class="btn btn-green btn-sm" onclick="paySal('${e.empId}',${gross},${cut},${adv},${net})">Pay &amp; Slip</button></td></tr>`;
+              }).join("") : `<tr><td colspan="9">প্রথমে Employee Registration করুন।</td></tr>`}</tbody>
+            </table></div>
+          </div>
+          <div class="panel table-wrap"><h3>Generated Salary Payment History</h3>
+            <table><thead><tr><th>Slip ID</th><th>Emp ID</th><th>Month</th><th>Gross</th><th>Deduction</th><th>Net Paid</th><th>Print</th></tr></thead>
+            <tbody>${db.salaries.map((s,i)=>`<tr><td>${s.id}</td><td>${s.empId}</td><td>${s.month}</td><td>${s.gross}</td><td>${s.ded}</td><td>${s.net}</td><td><button class="btn btn-outline btn-sm" onclick="printSlip(${i})">Slip</button></td></tr>`).join("") || `<tr><td colspan="7">No salary payments yet.</td></tr>`}</tbody></table>
+          </div>`;
+        window.paySal = (empId, gross, cut, adv, net) => {
+          const month = new Date().toISOString().slice(0,7);
+          const id = autoId("SAL", db.salaries);
+          db.salaries.push({ id, empId, month, gross, ded: cut + adv, net, date: new Date().toISOString().slice(0,10) });
+          db.expenses.push({ id: autoId("EXP", db.expenses), date: new Date().toISOString().slice(0,10), category: "Employee Salary", title: `Salary ${empId} (${month})`, amount: net, method: "Bank Transfer" });
+          saveDB(db); logAudit("Salary Paid", "Payroll", `${empId} Net: ${net}`); renderPage("salary");
+        };
+        window.printSlip = (i) => {
+          const s = getDB().salaries[i];
+          printArea.innerHTML = `<div class="profile-box">${printHeaderHTML("Salary Slip: " + s.id)}
+            <table><tr><th>Employee ID</th><td>${s.empId}</td><th>Month</th><td>${s.month}</td></tr><tr><th>Gross Salary</th><td>${s.gross}</td><th>Total Deduction</th><td>${s.ded}</td></tr><tr><th>Net Paid</th><td colspan="3"><strong>${s.net} BDT</strong></td></tr></table></div>`;
+          window.print();
+        };
+        return;
+      }
+
+      // 9. ADVANCE & LOAN
+      if (key === "advance") {
+        renderCRUD({
+          title: "Employee Advance & Loan", col: "advances",
+          fields: [
+            { name: "id", label: "Advance ID", auto: "ADV", ro: true },
+            { name: "empId", label: "Employee ID", type: "select", options: db.employees.map(e=>e.empId), req: true },
+            { name: "date", label: "Date", type: "date", req: true },
+            { name: "amount", label: "Amount", type: "number", req: true },
+            { name: "monthlyDed", label: "Monthly Deduction", type: "number", default: 0 },
+            { name: "method", label: "Payment Method", type: "select", options: PAY_METHODS },
+            { name: "status", label: "Status", type: "select", options: ["Active","Paid","Pending"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"empId",label:"Emp ID"},{key:"date",label:"Date"},{key:"amount",label:"Amount"},{key:"monthlyDed",label:"Mo. Ded"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 10. PERFORMANCE
+      if (key === "performance") {
+        renderCRUD({
+          title: "Performance, Discipline & Training", col: "performance",
+          fields: [
+            { name: "id", label: "ID", auto: "PRF", ro: true },
+            { name: "empId", label: "Employee ID", type: "select", options: db.employees.map(e=>e.empId), req: true },
+            { name: "type", label: "Type", type: "select", options: ["Monthly Evaluation","Annual Evaluation","Warning Letter","Show Cause","Complaint","Feedback","Exit Interview"] },
+            { name: "date", label: "Date", type: "date", req: true },
+            { name: "remarks", label: "Details", type: "textarea" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"empId",label:"Emp ID"},{key:"type",label:"Type"},{key:"date",label:"Date"},{key:"remarks",label:"Details"}]
+        }); return;
+      }
+
+      // 11. EMPLOYERS
+      if (key === "employers") {
+        renderCRUD({
+          title: "Employer Registration A–Z", col: "employers",
+          fields: [
+            { name: "id", label: "Employer ID", auto: "EMPR", ro: true },
+            { name: "refId", label: "Reference ID" },
+            { name: "company", label: "Company Name", req: true },
+            { name: "country", label: "Country", req: true },
+            { name: "license", label: "License / Reg No" },
+            { name: "contact", label: "Contact Person" },
+            { name: "mobile", label: "Mobile / WhatsApp" },
+            { name: "demand", label: "Total Manpower Demand", type: "number" },
+            { name: "sector", label: "Recruitment Sector" },
+            { name: "fee", label: "Service Charge", type: "number" },
+            { name: "status", label: "Status", type: "select", options: ["Active","Pending","Inactive"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"company",label:"Company"},{key:"country",label:"Country"},{key:"contact",label:"Contact"},{key:"demand",label:"Demand"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 12. JOB ORDERS
+      if (key === "job_orders") {
+        renderCRUD({
+          title: "Job Order & Manpower Demand", col: "job_orders",
+          fields: [
+            { name: "id", label: "Job Order ID", auto: "JOB", ro: true },
+            { name: "employer", label: "Employer ID", type: "select", options: db.employers.map(e=>e.id) },
+            { name: "country", label: "Country", req: true },
+            { name: "position", label: "Job Position", req: true },
+            { name: "demand", label: "Total Demand", type: "number", req: true },
+            { name: "salary", label: "Monthly Salary" },
+            { name: "deadline", label: "Deadline", type: "date" },
+            { name: "status", label: "Status", type: "select", options: ["Open","Closed","Approved"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"employer",label:"Employer"},{key:"country",label:"Country"},{key:"position",label:"Position"},{key:"demand",label:"Demand"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 13. CLIENTS
+      if (key === "clients") {
+        renderCRUD({
+          title: "Client Registration A–Z", col: "clients",
+          fields: [
+            { name: "id", label: "Client ID", auto: "CLN", ro: true },
+            { name: "refId", label: "Reference ID" },
+            { name: "name", label: "Full Name", req: true },
+            { name: "mobile", label: "Mobile", req: true },
+            { name: "nid", label: "NID Number" },
+            { name: "passport", label: "Passport Number" },
+            { name: "country", label: "Desired Country" },
+            { name: "job", label: "Desired Job" },
+            { name: "status", label: "Status", type: "select", options: ["Active","Processing","Completed","Cancelled"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Name"},{key:"mobile",label:"Mobile"},{key:"passport",label:"Passport"},{key:"country",label:"Country"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 14. CANDIDATES
+      if (key === "candidates") {
+        renderCRUD({
+          title: "Candidate & CV Management", col: "candidates",
+          fields: [
+            { name: "id", label: "Candidate ID", auto: "CND", ro: true },
+            { name: "name", label: "Full Name", req: true },
+            { name: "passport", label: "Passport No" },
+            { name: "skills", label: "Skills / Trade" },
+            { name: "country", label: "Preferred Country" },
+            { name: "medical", label: "Medical Status", type: "select", options: ["Pending","Fit","Unfit"] },
+            { name: "status", label: "Selection Status", type: "select", options: ["Shortlisted","Selected","Rejected","Deployed"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Name"},{key:"passport",label:"Passport"},{key:"country",label:"Country"},{key:"medical",label:"Medical"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 15. PASSPORTS
+      if (key === "passports") {
+        renderCRUD({
+          title: "Passport Management", col: "passports",
+          fields: [
+            { name: "id", label: "Passport ID", auto: "PPT", ro: true },
+            { name: "clientId", label: "Client ID", type: "select", options: db.clients.map(c=>c.id) },
+            { name: "number", label: "Passport Number", req: true },
+            { name: "issue", label: "Issue Date", type: "date" },
+            { name: "expiry", label: "Expiry Date", type: "date" },
+            { name: "status", label: "Delivery Status", type: "select", options: ["Received","In Process","Delivered","Returned"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"clientId",label:"Client"},{key:"number",label:"Passport No"},{key:"expiry",label:"Expiry"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 16. VISAS
+      if (key === "visas") {
+        renderCRUD({
+          title: "Visa & Immigration Management", col: "visas",
+          fields: [
+            { name: "id", label: "Visa App ID", auto: "VIS", ro: true },
+            { name: "clientId", label: "Client ID", type: "select", options: db.clients.map(c=>c.id) },
+            { name: "passport", label: "Passport Number" },
+            { name: "country", label: "Country", req: true },
+            { name: "category", label: "Visa Category" },
+            { name: "fee", label: "Visa Fee", type: "number" },
+            { name: "status", label: "Status", type: "select", options: ["Submitted","Processing","Approved","Rejected","Delivered"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"passport",label:"Passport"},{key:"country",label:"Country"},{key:"fee",label:"Fee"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 17. RECRUITMENT
+      if (key === "recruitment") {
+        renderCRUD({
+          title: "Recruitment & Manpower Deployment", col: "recruitment",
+          fields: [
+            { name: "id", label: "Recruitment ID", auto: "REC", ro: true },
+            { name: "employer", label: "Employer ID", type: "select", options: db.employers.map(e=>e.id) },
+            { name: "candidate", label: "Candidate ID", type: "select", options: db.candidates.map(c=>c.id) },
+            { name: "bmet", label: "BMET / Clearance No" },
+            { name: "flightDate", label: "Flight Date", type: "date" },
+            { name: "status", label: "Status", type: "select", options: ["Selected","Medical","Training","Visa","BMET","Flight Booked","Deployed"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"employer",label:"Employer"},{key:"candidate",label:"Candidate"},{key:"bmet",label:"BMET"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 18. TICKETS
+      if (key === "tickets") {
+        renderCRUD({
+          title: "Travel & Air Ticket Management", col: "tickets",
+          fields: [
+            { name: "id", label: "Ticket ID", auto: "TKT", ro: true },
+            { name: "passenger", label: "Passenger Name", req: true },
+            { name: "passport", label: "Passport No" },
+            { name: "airline", label: "Airline & Flight" },
+            { name: "route", label: "From -> To" },
+            { name: "pnr", label: "PNR Number" },
+            { name: "amount", label: "Total Amount", type: "number" },
+            { name: "status", label: "Status", type: "select", options: ["Booked","Issued","Cancelled","Refunded"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"passenger",label:"Passenger"},{key:"pnr",label:"PNR"},{key:"route",label:"Route"},{key:"amount",label:"Amount"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 19. MEDICAL
+      if (key === "medical") {
+        renderCRUD({
+          title: "Medical Management", col: "medical",
+          fields: [
+            { name: "id", label: "Medical ID", auto: "MED", ro: true },
+            { name: "clientId", label: "Client ID", type: "select", options: db.clients.map(c=>c.id) },
+            { name: "center", label: "Medical Center", req: true },
+            { name: "date", label: "Medical Date", type: "date" },
+            { name: "fee", label: "Fee", type: "number" },
+            { name: "status", label: "Result", type: "select", options: ["Pending","Fit","Unfit","Re-test"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"clientId",label:"Client"},{key:"center",label:"Center"},{key:"date",label:"Date"},{key:"status",label:"Result"}]
+        }); return;
+      }
+
+      // 20. TRAINING
+      if (key === "training") {
+        renderCRUD({
+          title: "Training Management", col: "training",
+          fields: [
+            { name: "id", label: "Training ID", auto: "TRN", ro: true },
+            { name: "candidate", label: "Candidate ID", type: "select", options: db.candidates.map(c=>c.id) },
+            { name: "center", label: "Training Center", req: true },
+            { name: "type", label: "Course / Trade" },
+            { name: "cert", label: "Certificate No" },
+            { name: "fee", label: "Fee", type: "number" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"candidate",label:"Candidate"},{key:"center",label:"Center"},{key:"type",label:"Course"},{key:"cert",label:"Cert No"}]
+        }); return;
+      }
+
+      // 21. PAYMENTS
+      if (key === "payments") {
+        renderCRUD({
+          title: "Payment Management & Due Tracking", col: "payments",
+          fields: [
+            { name: "id", label: "Payment ID", auto: "PAY", ro: true },
+            { name: "receipt", label: "Receipt No", auto: "MR", ro: true },
+            { name: "date", label: "Date", type: "date", req: true, default: new Date().toISOString().slice(0,10) },
+            { name: "party", label: "Client / Employer / Employee", req: true },
+            { name: "purpose", label: "Purpose" },
+            { name: "method", label: "Method", type: "select", options: PAY_METHODS },
+            { name: "amount", label: "Amount", type: "number", req: true },
+            { name: "status", label: "Status", type: "select", options: ["Paid","Due","Refunded","Cancelled"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"receipt",label:"Receipt"},{key:"date",label:"Date"},{key:"party",label:"Party"},{key:"method",label:"Method"},{key:"amount",label:"Amount"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 22. DEPOSITS
+      if (key === "deposits") {
+        renderCRUD({
+          title: "Deposit Management", col: "deposits",
+          fields: [
+            { name: "id", label: "Deposit ID", auto: "DEP", ro: true },
+            { name: "date", label: "Date", type: "date", req: true },
+            { name: "depositor", label: "Depositor Name", req: true },
+            { name: "method", label: "Method", type: "select", options: PAY_METHODS },
+            { name: "amount", label: "Amount", type: "number", req: true },
+            { name: "status", label: "Status", type: "select", options: ["Active","Adjusted","Refunded"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"date",label:"Date"},{key:"depositor",label:"Depositor"},{key:"method",label:"Method"},{key:"amount",label:"Amount"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 23. INCOMES
+      if (key === "incomes") {
+        renderCRUD({
+          title: "Income Management", col: "incomes",
+          fields: [
+            { name: "id", label: "Income ID", auto: "INC", ro: true },
+            { name: "date", label: "Date", type: "date", req: true, default: new Date().toISOString().slice(0,10) },
+            { name: "category", label: "Category", type: "select", options: INCOME_CATS },
+            { name: "source", label: "Source / Client", req: true },
+            { name: "method", label: "Method", type: "select", options: PAY_METHODS },
+            { name: "amount", label: "Amount", type: "number", req: true }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"date",label:"Date"},{key:"category",label:"Category"},{key:"source",label:"Source"},{key:"amount",label:"Amount"}]
+        }); return;
+      }
+
+      // 24. EXPENSES
+      if (key === "expenses") {
+        renderCRUD({
+          title: "Expense Management", col: "expenses",
+          fields: [
+            { name: "id", label: "Expense ID", auto: "EXP", ro: true },
+            { name: "date", label: "Date", type: "date", req: true, default: new Date().toISOString().slice(0,10) },
+            { name: "category", label: "Category", type: "select", options: EXPENSE_CATS },
+            { name: "title", label: "Expense Title", req: true },
+            { name: "method", label: "Method", type: "select", options: PAY_METHODS },
+            { name: "amount", label: "Amount", type: "number", req: true }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"date",label:"Date"},{key:"category",label:"Category"},{key:"title",label:"Title"},{key:"amount",label:"Amount"}]
+        }); return;
+      }
+
+      // 25. ACCOUNTS & FINANCE SUMMARY
+      if (key === "accounts") {
+        const inc = sum(db.incomes, "amount"), exp = sum(db.expenses, "amount"), dep = sum(db.deposits, "amount");
+        const due = db.payments.filter(p => p.status === "Due").reduce((s, r) => s + Number(r.amount || 0), 0);
+        el.innerHTML = `
+          <div class="grid-cards">
+            <div class="stat-card accent"><div class="k">Total Income</div><div class="v">${inc}</div></div>
+            <div class="stat-card danger"><div class="k">Total Expense</div><div class="v">${exp}</div></div>
+            <div class="stat-card accent"><div class="k">Net Profit / Loss</div><div class="v">${inc - exp}</div></div>
+            <div class="stat-card"><div class="k">Total Deposit (Liability)</div><div class="v">${dep}</div></div>
+            <div class="stat-card warn"><div class="k">Accounts Receivable (Due)</div><div class="v">${due}</div></div>
+          </div>
+          <div class="panel table-wrap"><h3>Profit &amp; Loss / Balance Sheet Summary</h3>
+            <table><tr><th>Head</th><th>Amount (BDT)</th></tr>
+              <tr><td>Total Revenue / Income</td><td>${inc}</td></tr>
+              <tr><td>Total Operating &amp; Salary Expenses</td><td>${exp}</td></tr>
+              <tr><td><strong>Net Profit / (Loss)</strong></td><td><strong>${inc - exp}</strong></td></tr>
+              <tr><td>Client/Employer Deposits Held</td><td>${dep}</td></tr>
+            </table>
+          </div>`; return;
+      }
+
+      // 26. SUPPLIERS
+      if (key === "suppliers") {
+        renderCRUD({
+          title: "Supplier & Vendor Management", col: "suppliers",
+          fields: [
+            { name: "id", label: "Supplier ID", auto: "SUP", ro: true },
+            { name: "name", label: "Company / Name", req: true },
+            { name: "service", label: "Service Category" },
+            { name: "mobile", label: "Mobile" },
+            { name: "due", label: "Due Balance", type: "number", default: 0 }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Name"},{key:"service",label:"Service"},{key:"mobile",label:"Mobile"},{key:"due",label:"Due"}]
+        }); return;
+      }
+
+      // 27. ASSETS
+      if (key === "assets") {
+        renderCRUD({
+          title: "Asset & Inventory Management", col: "assets",
+          fields: [
+            { name: "id", label: "Asset ID", auto: "AST", ro: true },
+            { name: "name", label: "Asset Name", req: true },
+            { name: "category", label: "Category" },
+            { name: "qty", label: "Quantity", type: "number", default: 1 },
+            { name: "price", label: "Purchase Price", type: "number" },
+            { name: "status", label: "Status", type: "select", options: ["In Use","In Stock","Maintenance","Disposed"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Name"},{key:"qty",label:"Qty"},{key:"price",label:"Price"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 28. DEPARTMENTS
+      if (key === "departments") {
+        renderCRUD({
+          title: "Department Management", col: "departments",
+          fields: [
+            { name: "id", label: "Dept ID", auto: "DEP", ro: true },
+            { name: "name", label: "Department Name", req: true },
+            { name: "head", label: "Department Head" },
+            { name: "budget", label: "Budget", type: "number", default: 0 },
+            { name: "desc", label: "Description" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Department"},{key:"head",label:"Head"},{key:"budget",label:"Budget"}]
+        }); return;
+      }
+
+      // 29. BRANCHES
+      if (key === "branches") {
+        renderCRUD({
+          title: "Branch Management", col: "branches",
+          fields: [
+            { name: "id", label: "Branch ID", auto: "BR", ro: true },
+            { name: "name", label: "Branch Name", req: true },
+            { name: "manager", label: "Branch Manager" },
+            { name: "phone", label: "Phone" },
+            { name: "address", label: "Address" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Branch"},{key:"manager",label:"Manager"},{key:"phone",label:"Phone"}]
+        }); return;
+      }
+
+      // 30. CRM
+      if (key === "crm") {
+        renderCRUD({
+          title: "Marketing, Leads & CRM", col: "crm",
+          fields: [
+            { name: "id", label: "Lead ID", auto: "LD", ro: true },
+            { name: "name", label: "Customer Name", req: true },
+            { name: "mobile", label: "Mobile / WhatsApp", req: true },
+            { name: "source", label: "Source", type: "select", options: ["Facebook","Website","Referral","Walk-in","Phone"] },
+            { name: "country", label: "Interested Country" },
+            { name: "followUp", label: "Follow-up Date", type: "date" },
+            { name: "status", label: "Status", type: "select", options: ["New","Follow-up","Converted","Lost"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"name",label:"Name"},{key:"mobile",label:"Mobile"},{key:"source",label:"Source"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 31. DOCUMENTS
+      if (key === "documents") {
+        renderCRUD({
+          title: "Document Management Center", col: "documents",
+          fields: [
+            { name: "id", label: "Doc ID", auto: "DOC", ro: true },
+            { name: "category", label: "Category", type: "select", options: ["Employee","Employer","Client","Passport","Visa","Agreement","Voucher","Government"] },
+            { name: "refId", label: "Linked ID" },
+            { name: "title", label: "Document Title", req: true },
+            { name: "expiry", label: "Expiry Date", type: "date" }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"category",label:"Category"},{key:"refId",label:"Ref ID"},{key:"title",label:"Title"},{key:"expiry",label:"Expiry"}]
+        }); return;
+      }
+
+      // 32. NOTICES & TASKS
+      if (key === "notices") {
+        renderCRUD({
+          title: "Notice Board & Task Management", col: "notices",
+          fields: [
+            { name: "id", label: "ID", auto: "NTC", ro: true },
+            { name: "type", label: "Type", type: "select", options: ["Office Notice","Holiday Notice","Meeting Notice","Task Assignment"] },
+            { name: "title", label: "Title", req: true },
+            { name: "assigned", label: "Assigned To" },
+            { name: "deadline", label: "Date / Deadline", type: "date" },
+            { name: "status", label: "Status", type: "select", options: ["Active","Pending","Completed"] }
+          ],
+          cols: [{key:"id",label:"ID"},{key:"type",label:"Type"},{key:"title",label:"Title"},{key:"deadline",label:"Deadline"},{key:"status",label:"Status"}]
+        }); return;
+      }
+
+      // 33. REPORTS & ANALYTICS
+      if (key === "reports") {
+        el.innerHTML = `<div class="panel"><h3>Reports &amp; Analytics Center</h3>
+          <div class="grid-cards">
+            <button class="btn btn-outline" onclick="printTable('Total Employee Report','employees')">Employee Report</button>
+            <button class="btn btn-outline" onclick="printTable('Attendance Report','attendance')">Attendance Report</button>
+            <button class="btn btn-outline" onclick="printTable('Salary Report','salaries')">Salary Report</button>
+            <button class="btn btn-outline" onclick="printTable('Employer Report','employers')">Employer Report</button>
+            <button class="btn btn-outline" onclick="printTable('Passport Report','passports')">Passport Report</button>
+            <button class="btn btn-outline" onclick="printTable('Visa Report','visas')">Visa Report</button>
+            <button class="btn btn-outline" onclick="printTable('Income Report','incomes')">Income Report</button>
+            <button class="btn btn-outline" onclick="printTable('Expense Report','expenses')">Expense Report</button>
+            <button class="btn btn-outline" onclick="printTable('Payment & Due Report','payments')">Payment Report</button>
+          </div></div>`; return;
+      }
+
+      // 34. GLOBAL SMART SEARCH
+      if (key === "global_search") {
+        el.innerHTML = `<div class="panel"><h3>Global Smart Search (ID / Passport / Name / Mobile)</h3>
+          <div class="toolbar"><input id="gQ" placeholder="যেকোনো ID, নাম, পাসপোর্ট বা মোবাইল লিখুন..." style="flex:1;min-width:180px;" oninput="runGlobalSearch()" /></div>
+          <div id="gRes" class="table-wrap"></div></div>`;
+        window.runGlobalSearch = () => {
+          const q = (gQ.value || "").trim().toLowerCase();
+          if (!q) { gRes.innerHTML = ""; return; }
+          const cols = ["employees","employers","clients","candidates","passports","visas","payments","incomes","expenses","tickets"];
+          let hits = [];
+          cols.forEach(c => (db[c] || []).forEach(r => { if (JSON.stringify(r).toLowerCase().includes(q)) hits.push({ col: c, r }); }));
+          gRes.innerHTML = hits.length ? `<table><thead><tr><th>Module</th><th>Record Data</th></tr></thead><tbody>${hits.slice(0,40).map(h=>`<tr><td><strong>${h.col.toUpperCase()}</strong></td><td>${Object.entries(h.r).filter(([k])=>!k.startsWith("_")).map(([k,v])=>`<b>${k}:</b> ${v}`).join(" | ")}</td></tr>`).join("")}</tbody></table>` : `<p>কোনো ফলাফল পাওয়া যায়নি।</p>`;
+        }; return;
+      }
+
+      // 35. PRINT CENTER
+      if (key === "print_center") {
+        el.innerHTML = `<div class="panel"><h3>Print &amp; PDF Center</h3><p style="margin-bottom:12px;">যেকোনো রিপোর্টে ক্লিক করে প্রিন্ট বা Save as PDF করুন (আপলোডকৃত লোগো সহ প্রিন্ট হবে)।</p>
+          <div class="actions">
+            <button class="btn btn-green btn-auto" onclick="printTable('Employees List','employees')">Employees PDF</button>
+            <button class="btn btn-green btn-auto" onclick="printTable('Clients List','clients')">Clients PDF</button>
+            <button class="btn btn-green btn-auto" onclick="printTable('Payments List','payments')">Payments PDF</button>
+            <button class="btn btn-green btn-auto" onclick="printTable('Income Statement','incomes')">Income PDF</button>
+            <button class="btn btn-green btn-auto" onclick="printTable('Expense Voucher List','expenses')">Expense PDF</button>
+          </div></div>`; return;
+      }
+
+      // 36. LOGO UPLOAD & SETTINGS
+      if (key === "settings") {
+        const s = db.settings;
+        const previewInner = s.logoData ? `<img src="${s.logoData}" alt="Logo" />` : "NBI";
+        el.innerHTML = `<div class="panel"><h3>Company Logo Upload &amp; Settings</h3>
+          <div class="logo-uploader-box">
+            <div class="logo-preview-big" id="logoPreviewBig">${previewInner}</div>
+            <div style="flex:1;min-width:200px;">
+              <strong>আপনার প্রতিষ্ঠানের প্রফেশনাল লোগো আপলোড করুন</strong>
+              <p style="font-size:12px;color:var(--muted);margin:4px 0 10px;">PNG, JPG বা WebP ফাইল আপলোড করলে তা স্বয়ংক্রিয়ভাবে লগইন পেজ, সাইডবার এবং প্রিন্ট/PDF হেডারে সেট হয়ে যাবে।</p>
+              <div class="actions">
+                <label class="btn btn-green btn-auto" style="cursor:pointer;">
+                  Upload Logo Image
+                  <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+                </label>
+                ${s.logoData ? `<button class="btn btn-danger btn-auto" type="button" onclick="removeLogo()">Remove Logo</button>` : ""}
+              </div>
+            </div>
+          </div>
+          <form id="setForm" class="form-grid">
+            <div class="field"><label>Company Name</label><input name="companyName" value="${s.companyName}" /></div>
+            <div class="field"><label>License</label><input name="license" value="${s.license}" /></div>
+            <div class="field"><label>Phone</label><input name="phone" value="${s.phone}" /></div>
+            <div class="field"><label>Currency</label><input name="currency" value="${s.currency}" /></div>
+            <div class="field col-span-2"><label>Address</label><input name="address" value="${s.address}" /></div>
+            <div class="col-span-full"><button class="btn btn-green btn-auto" type="submit">Save Company Settings</button></div>
+          </form></div>`;
+
+        document.getElementById("logoFileInput").onchange = (ev) => {
+          const file = ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const cur = getDB();
+            cur.settings.logoData = reader.result;
+            saveDB(cur);
+            applyBranding();
+            logAudit("Logo Upload", "Settings", "Updated company logo");
+            renderPage("settings");
+          };
+          reader.readAsDataURL(file);
+        };
+
+        window.removeLogo = () => {
+          const cur = getDB();
+          cur.settings.logoData = "";
+          saveDB(cur);
+          applyBranding();
+          renderPage("settings");
+        };
+
+        setForm.onsubmit = (e) => {
+          e.preventDefault();
+          const cur = getDB();
+          const fData = Object.fromEntries(new FormData(setForm).entries());
+          cur.settings = Object.assign({}, cur.settings, fData);
+          saveDB(cur);
+          applyBranding();
+          logAudit("Update", "Settings", "Updated company info");
+          alert("Company Settings & Branding Saved!");
+        };
+        return;
+      }
+
+      // 37. ROLES
+      if (key === "roles") {
+        el.innerHTML = `<div class="panel table-wrap"><h3>User Roles &amp; Permissions Matrix</h3>
+          <table><thead><tr><th>Role</th><th>Accessible Modules Count</th><th>Permissions</th></tr></thead>
+          <tbody>${Object.entries(ROLE_ALLOWED).map(([r, mods]) => `<tr><td><strong>${r}</strong></td><td>${mods.length} modules</td><td>${r==="Admin"?"Full Access (View, Add, Edit, Delete, Approve, Logo, Print, Backup)":"Role-scoped Access"}</td></tr>`).join("")}</tbody></table></div>`;
+        return;
+      }
+
+      // 38. BACKUP & RESTORE
+      if (key === "backup") {
+        el.innerHTML = `<div class="panel"><h3>Database Backup, Restore &amp; Reset</h3>
+          <div class="actions" style="margin-bottom:14px;">
+            <button class="btn btn-green btn-auto" onclick="downloadBackup()">Download JSON Backup</button>
+            <label class="btn btn-outline btn-auto" style="cursor:pointer;">Restore JSON Backup<input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)" /></label>
+            <button class="btn btn-danger btn-auto" onclick="if(confirm('সব ডেটা মুছে ফেলতে চান?')){localStorage.removeItem('${DB_KEY}');location.reload();}">Reset Database</button>
+          </div></div>`;
+        window.downloadBackup = () => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(getDB(), null, 2)], { type: "application/json" }));
+          a.download = `nbi_backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+        };
+        window.restoreBackup = (ev) => {
+          const f = ev.target.files[0]; if (!f) return;
+          const r = new FileReader(); r.onload = () => { localStorage.setItem(DB_KEY, r.result); alert("Database Restored!"); location.reload(); }; r.readAsText(f);
+        }; return;
+      }
+
+      // 39. AUDIT LOG
+      if (key === "audit") {
+        el.innerHTML = `<div class="panel table-wrap"><h3>Activity &amp; Audit Log</h3>
+          <table><thead><tr><th>Time</th><th>User</th><th>Role</th><th>Module</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody>${db.audit.map(a=>`<tr><td>${a.time}</td><td>${a.user}</td><td>${a.role}</td><td>${a.module}</td><td>${a.action}</td><td>${a.details}</td></tr>`).join("") || `<tr><td colspan="6">No logs yet.</td></tr>`}</tbody></table></div>`;
+        return;
+      }
+    }
+
+    // Global User Approval helpers
+    window.setUStatus = (i, st) => {
+      const users = getUsers(); users[i].status = st;
+      if (st === "Approved" && !users[i].accountId) users[i].accountId = `NBI-${users[i].role.slice(0,3).toUpperCase()}-${String(i+1).padStart(4,"0")}`;
+      saveUsers(users); logAudit("User " + st, "User Approvals", users[i].email); buildNav(); renderPage("users");
+    };
+    window.chgRole = (i, r) => { const u = getUsers(); u[i].role = r; saveUsers(u); logAudit("Role Changed", "User Approvals", `${u[i].email} -> ${r}`); };
+    window.delU = (i) => { if (!confirm("Delete this user?")) return; const u = getUsers(); const d = u.splice(i,1); saveUsers(u); logAudit("Delete User","User Approvals",d[0]?.email); buildNav(); renderPage("users"); };
+
+    // Initialize branding on page load
+    applyBranding();
+  </script>
+</body>
+</html>
